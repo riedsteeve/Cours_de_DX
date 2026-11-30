@@ -37,7 +37,11 @@ public class SecurityConfig {
 
     @Bean
     public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
+        // API REST stateless en Basic Auth : pas de session ni de formulaire, donc pas besoin de CSRF
+        http.csrf(csrf -> csrf.disable());
         http.authorizeHttpRequests(auth -> auth
+                .requestMatchers("/swagger-ui/**", "/swagger-ui.html", "/v3/api-docs/**").permitAll()
+                .requestMatchers("/error").permitAll()
                 .requestMatchers("/api/public/**").permitAll()
                 .requestMatchers("/api/**").hasRole("MARCHAND")
                 .anyRequest().authenticated()

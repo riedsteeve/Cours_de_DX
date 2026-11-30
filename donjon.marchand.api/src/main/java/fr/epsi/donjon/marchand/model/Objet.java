@@ -28,7 +28,6 @@ public class Objet {
 
     @Positive
     @NotNull
-    @NotBlank
     @Column(nullable = false)
     private Integer prix;
 
