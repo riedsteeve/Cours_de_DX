@@ -32,39 +32,95 @@ async function submit() {
 </script>
 
 <template>
-  <main class="flex min-h-screen items-center justify-center bg-base-100 px-6">
-    <div class="w-full max-w-sm">
-      <div class="mb-10 text-center">
-        <IconDungeonGate class="mx-auto mb-5 h-14 w-14 text-primary" />
-        <h1 class="font-medieval text-5xl text-primary">Donjon Marchand</h1>
-        <p class="mt-3 text-sm text-base-content/60">
-          Bienvenue, voyageur. Identifie-toi pour ouvrir l'échoppe.
-        </p>
+  <main class="accueil">
+    <div class="accueil__contenu">
+      <div class="accueil__entete">
+        <IconDungeonGate class="accueil__logo" />
+        <h1 class="accueil__titre">Donjon Marchand</h1>
+        <p class="accueil__sous-titre">Bienvenue, voyageur. Identifie-toi pour ouvrir l'échoppe.</p>
       </div>
 
-      <form class="space-y-2" @submit.prevent="submit">
-        <fieldset class="fieldset">
-          <legend class="fieldset-legend">Nom du marchand</legend>
-          <input v-model="username" class="input w-full" autocomplete="username" required />
+      <form class="accueil__formulaire" @submit.prevent="submit">
+        <fieldset class="accueil__champ">
+          <legend class="accueil__label">Nom du marchand</legend>
+          <input v-model="username" class="accueil__input" autocomplete="username" required />
         </fieldset>
-        <fieldset class="fieldset">
-          <legend class="fieldset-legend">Mot de passe</legend>
+        <fieldset class="accueil__champ">
+          <legend class="accueil__label">Mot de passe</legend>
           <input
             v-model="password"
             type="password"
-            class="input w-full"
+            class="accueil__input"
             autocomplete="current-password"
             required
           />
         </fieldset>
 
-        <p v-if="error" class="text-sm text-error">{{ error }}</p>
+        <p v-if="error" class="accueil__erreur">{{ error }}</p>
 
-        <button type="submit" class="btn btn-primary mt-4 w-full" :disabled="loading">
-          <span v-if="loading" class="loading loading-spinner loading-sm" />
+        <button type="submit" class="accueil__bouton" :disabled="loading">
+          <span v-if="loading" class="accueil__chargement" />
           {{ loading ? 'Ouverture…' : 'Entrer' }}
         </button>
       </form>
     </div>
   </main>
 </template>
+
+<style scoped>
+@reference "../assets/main.css";
+
+/* Bloc */
+.accueil {
+  @apply flex min-h-screen items-center justify-center bg-base-100 px-6;
+}
+
+/* Éléments */
+.accueil__contenu {
+  @apply w-full max-w-sm;
+}
+
+.accueil__entete {
+  @apply mb-10 text-center;
+}
+
+.accueil__logo {
+  @apply mx-auto mb-5 h-14 w-14 text-primary;
+}
+
+.accueil__titre {
+  @apply font-medieval text-5xl text-primary;
+}
+
+.accueil__sous-titre {
+  @apply mt-3 text-sm text-base-content/60;
+}
+
+.accueil__formulaire {
+  @apply space-y-2;
+}
+
+.accueil__champ {
+  @apply fieldset;
+}
+
+.accueil__label {
+  @apply fieldset-legend;
+}
+
+.accueil__input {
+  @apply input w-full;
+}
+
+.accueil__erreur {
+  @apply text-sm text-error;
+}
+
+.accueil__bouton {
+  @apply btn mt-4 w-full btn-primary;
+}
+
+.accueil__chargement {
+  @apply loading loading-sm loading-spinner;
+}
+</style>

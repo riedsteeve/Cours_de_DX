@@ -126,64 +126,59 @@ onMounted(charger)
 </script>
 
 <template>
-  <div class="min-h-screen bg-base-100">
+  <div class="catalogue">
     <AppHeader>
-      <button v-if="!auth.isMarchand" class="btn btn-ghost btn-sm" @click="ouvrirPanier">
-        <IconKnapsack class="h-4 w-4" />
+      <button v-if="!auth.isMarchand" class="catalogue__bouton-entete" @click="ouvrirPanier">
+        <IconKnapsack class="catalogue__icone" />
         Panier
-        <span v-if="panier.nombre > 0" class="badge badge-primary badge-sm">
+        <span v-if="panier.nombre > 0" class="catalogue__compteur">
           {{ panier.nombre }}
         </span>
       </button>
 
-      <button v-if="!auth.isMarchand" class="btn btn-ghost btn-sm" @click="cmdPannel">
+      <button v-if="!auth.isMarchand" class="catalogue__bouton-entete" @click="cmdPannel">
         Mes commandes
       </button>
     </AppHeader>
 
-    <main class="mx-auto max-w-6xl px-6 py-12">
-      <div class="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
+    <main class="catalogue__contenu">
+      <div class="catalogue__entete">
         <div>
-          <p class="text-xs font-medium tracking-[0.25em] text-secondary uppercase">L'échoppe</p>
-          <h1 class="mt-1 font-medieval text-5xl">Catalogue</h1>
-          <p v-if="!loading" class="mt-2 text-sm text-base-content/60">
-            {{ objets.length }} objets
-          </p>
+          <p class="catalogue__surtitre">L'échoppe</p>
+          <h1 class="catalogue__titre">Catalogue</h1>
+          <p v-if="!loading" class="catalogue__sous-titre">{{ objets.length }} objets</p>
         </div>
-        <div class="flex gap-3">
-          <label class="input sm:w-64">
-            <IconSearch class="h-4 w-4 opacity-50" />
+        <div class="catalogue__outils">
+          <label class="catalogue__recherche">
+            <IconSearch class="catalogue__recherche-icone" />
             <input v-model="recherche" type="search" placeholder="Rechercher…" />
           </label>
-          <button v-if="auth.isMarchand" class="btn btn-primary shrink-0" @click="ouvrir()">
+          <button v-if="auth.isMarchand" class="catalogue__nouveau" @click="ouvrir()">
             Nouvel objet
           </button>
         </div>
       </div>
 
-      <div v-if="succes" role="status" class="alert alert-success alert-soft mt-8">
+      <div v-if="succes" role="status" class="catalogue__alerte catalogue__alerte--succes">
         <span>{{ succes }}</span>
-        <button class="btn btn-sm btn-ghost" @click="succes = ''">Fermer</button>
+        <button class="catalogue__alerte-bouton" @click="succes = ''">Fermer</button>
       </div>
 
-      <div v-if="error" role="alert" class="alert alert-error alert-soft mt-8">
+      <div v-if="error" role="alert" class="catalogue__alerte catalogue__alerte--erreur">
         <span>{{ error }}</span>
-        <button class="btn btn-sm btn-ghost" @click="charger">Réessayer</button>
+        <button class="catalogue__alerte-bouton" @click="charger">Réessayer</button>
       </div>
 
-      <div v-if="loading" class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-        <div v-for="i in 6" :key="i" class="skeleton h-48 rounded-box" />
+      <div v-if="loading" class="catalogue__grille">
+        <div v-for="i in 6" :key="i" class="catalogue__squelette" />
       </div>
 
-      <div
-        v-else-if="filtres.length === 0"
-        class="mt-10 rounded-box border border-dashed border-base-300 py-20 text-center"
-      >
-        <IconOpenChest class="mx-auto mb-4 h-12 w-12 text-base-content/30" />
-        <p class="font-medieval text-2xl">
+      <div v-else-if="filtres.length === 0" class="catalogue__vide">
+        <IconOpenChest class="catalogue__vide-icone" />
+        <p class="catalogue__vide-titre">
           {{ recherche ? 'Rien ne correspond.' : 'Les étagères sont vides.' }}
         </p>
-        <p class="mt-2 text-sm text-base-content/60">
+        <p class="catalogue__vide-texte">
           {{
             recherche
               ? 'Essaie un autre nom.'
@@ -194,7 +189,7 @@ onMounted(charger)
         </p>
       </div>
 
-      <div v-else class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      <div v-else class="catalogue__grille">
         <ObjetCard
           v-for="o in filtres"
           :key="o.id"
@@ -228,3 +223,102 @@ onMounted(charger)
     <MesCommandes :open="mesCommandes" @close="mesCommandes = false" />
   </div>
 </template>
+
+<style scoped>
+@reference "../assets/main.css";
+
+/* Bloc */
+.catalogue {
+  @apply min-h-screen bg-base-100;
+}
+
+/* Éléments */
+.catalogue__bouton-entete {
+  @apply btn btn-ghost btn-sm;
+}
+
+.catalogue__icone {
+  @apply h-4 w-4;
+}
+
+.catalogue__compteur {
+  @apply badge badge-sm badge-primary;
+}
+
+.catalogue__contenu {
+  @apply mx-auto max-w-6xl px-6 py-12;
+}
+
+.catalogue__entete {
+  @apply flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between;
+}
+
+.catalogue__surtitre {
+  @apply text-xs font-medium tracking-[0.25em] text-secondary uppercase;
+}
+
+.catalogue__titre {
+  @apply mt-1 font-medieval text-5xl;
+}
+
+.catalogue__sous-titre {
+  @apply mt-2 text-sm text-base-content/60;
+}
+
+.catalogue__outils {
+  @apply flex gap-3;
+}
+
+.catalogue__recherche {
+  @apply input sm:w-64;
+}
+
+.catalogue__recherche-icone {
+  @apply h-4 w-4 opacity-50;
+}
+
+.catalogue__nouveau {
+  @apply btn shrink-0 btn-primary;
+}
+
+.catalogue__alerte {
+  @apply alert mt-8 alert-soft;
+}
+
+.catalogue__alerte-bouton {
+  @apply btn btn-ghost btn-sm;
+}
+
+.catalogue__grille {
+  @apply mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3;
+}
+
+.catalogue__squelette {
+  @apply skeleton h-48 rounded-box;
+}
+
+.catalogue__vide {
+  @apply mt-10 rounded-box border border-dashed border-base-300 py-20 text-center;
+}
+
+.catalogue__vide-icone {
+  @apply mx-auto mb-4 h-12 w-12 text-base-content/30;
+}
+
+.catalogue__vide-titre {
+  @apply font-medieval text-2xl;
+}
+
+.catalogue__vide-texte {
+  @apply mt-2 text-sm text-base-content/60;
+}
+
+/* Modificateurs */
+.catalogue__alerte--succes {
+  @apply alert-success;
+}
+
+.catalogue__alerte--erreur {
+  @apply alert-error;
+}
+</style>
