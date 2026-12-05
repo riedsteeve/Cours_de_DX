@@ -104,6 +104,14 @@ public class CommandeService implements ICommandeService {
 
     @Override
     @Transactional(readOnly = true)
+    public List<Commande> trouverParAventurier(
+            String nomAventurier) {
+
+        return commandeRepository.findByNomAventurier(nomAventurier);
+    }
+
+    @Override
+    @Transactional(readOnly = true)
     public Commande trouverParId(Long id) {
 
         return commandeRepository.findById(id)

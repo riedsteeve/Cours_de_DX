@@ -55,6 +55,7 @@ public class SecurityConfig {
                 .requestMatchers("/api/public/**").permitAll()
                 .requestMatchers(HttpMethod.GET, "/api/objets", "/api/objets/**").hasAnyRole("MARCHAND", "AVENTURIER")
                 .requestMatchers(HttpMethod.POST, "/api/commandes").hasRole("AVENTURIER")
+                .requestMatchers(HttpMethod.GET, "/api/commandes/mes-commandes").hasRole("AVENTURIER")
                 .requestMatchers(HttpMethod.GET, "/api/utilisateur").hasAnyRole("MARCHAND", "AVENTURIER")
                 .requestMatchers("/api/**").hasRole("MARCHAND")
                 .anyRequest().authenticated()

@@ -23,7 +23,8 @@ const stock = computed(() => {
   const s = props.objet.stock
   if (s === 0) return { text: 'Épuisé', cls: 'badge-error' }
   if (s < 5) return { text: `${s} restant${s > 1 ? 's' : ''}`, cls: 'badge-warning' }
-  return { text: `${s} en stock`, cls: 'badge-ghost' }
+  // Séparateur de milliers (1 500 000) comme pour le prix
+  return { text: `${s.toLocaleString('fr-FR')} en stock`, cls: 'badge-ghost' }
 })
 </script>
 
@@ -33,10 +34,18 @@ const stock = computed(() => {
   >
     <div class="card-body">
       <div class="flex items-start justify-between gap-4">
-        <h3 class="card-title font-medieval text-2xl font-normal">{{ objet.nom }}</h3>
-        <span class="badge badge-sm shrink-0 gap-1" :class="stock.cls">
-          <IconChest class="h-3 w-3" />
-          {{ stock.text }}
+        <!-- min-w-0 + break-words : le titre passe à la ligne au lieu de pousser le badge hors de la carte -->
+        <h3 class="card-title min-w-0 font-medieval text-2xl font-normal break-words">
+          {{ objet.nom }}
+        </h3>
+        <!-- Le badge garde sa taille mais ne dépasse jamais la carte (texte tronqué en dernier recours) -->
+        <span
+          class="badge badge-sm max-w-full shrink-0 gap-1 whitespace-nowrap"
+          :class="stock.cls"
+          :title="stock.text"
+        >
+          <IconChest class="h-3 w-3 shrink-0" />
+          <span class="truncate">{{ stock.text }}</span>
         </span>
       </div>
 

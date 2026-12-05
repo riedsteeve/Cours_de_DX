@@ -16,6 +16,8 @@ public interface ICommandeService {
 
     Commande trouverParId(Long id);
 
+    List<Commande> trouverParAventurier(String nomAventurier);
+
     Commande changerStatut(
             Long id,
             StatutCommande nouveauStatut);

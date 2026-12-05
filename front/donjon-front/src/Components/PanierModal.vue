@@ -35,7 +35,8 @@ watch(
           <div class="flex-1">
             <p class="font-medieval text-xl">{{ l.objet.nom }}</p>
             <p class="text-xs text-base-content/60">
-              {{ l.objet.prix.toLocaleString('fr-FR') }} po l’unité · {{ l.objet.stock }} en stock
+              {{ l.objet.prix.toLocaleString('fr-FR') }} po l’unité ·
+              {{ l.objet.stock.toLocaleString('fr-FR') }} en stock
             </p>
           </div>
           <input

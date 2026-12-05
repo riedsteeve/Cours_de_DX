@@ -10,4 +10,7 @@ public interface CommandeRepository extends JpaRepository<Commande,Long> {
     List<Commande> findByStatut(
             StatutCommande statut);
 
+    List<Commande> findByNomAventurier(
+            String nomAventurier);
+
 }

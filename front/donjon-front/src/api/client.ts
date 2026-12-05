@@ -1,7 +1,7 @@
 import { useAuthStore } from '@/stores/auth'
 import type { Objet, ObjetInput } from '@/types/objet'
 import type { Utilisateur } from '@/types/utilisateur'
-import type { Commande, CommandeInput } from '@/types/commande'
+import type { Commande, CommandeInput, StatutCommande } from '@/types/commande'
 
 export class ApiError extends Error {
   constructor(
@@ -49,5 +49,11 @@ export const commandesApi = {
   creer: (c: CommandeInput) =>
     request<Commande>('/commandes', { method: 'POST', body: JSON.stringify(c) }),
   lister: () => request<Commande[]>('/commandes'),
-  supprimer: (id: number) => request<void>(`/commandes/${id}`, { method: 'DELETE' }),
+  // Commandes de l'aventurier connecté
+  mesCommandes: () => request<Commande[]>('/commandes/mes-commandes'),
+  // Valider (EN_ATTENTE → VALIDEE) ou livrer (VALIDEE → LIVREE)
+  changerStatut: (id: number, statut: StatutCommande) =>
+    request<Commande>(`/commandes/${id}/statut?nouveauStatut=${statut}`, { method: 'PUT' }),
+  // Toujours annuler par ici : c'est la seule route qui remet les objets en stock
+  annuler: (id: number) => request<Commande>(`/commandes/${id}/annulation`, { method: 'PUT' }),
 }

@@ -12,8 +12,7 @@ import PanierModal from '@/Components/PanierModal.vue'
 import IconSearch from '~icons/game-icons/magnifying-glass'
 import IconOpenChest from '~icons/game-icons/open-chest'
 import IconKnapsack from '~icons/game-icons/knapsack'
-import type {Commande} from "@/types/commande.ts";
-import MesCommandes from "@/Components/MesCommandes.vue";
+import MesCommandes from '@/Components/MesCommandes.vue'
 
 const auth = useAuthStore()
 const panier = usePanierStore()
@@ -32,12 +31,8 @@ const panierOpen = ref(false)
 const mesCommandes = ref(false)
 const envoi = ref(false)
 const erreurPanier = ref('')
-const erreurMesCmds = ref('')
 
 const succes = ref('')
-
-const commandes = ref<Commande[]>([])
-
 
 const filtres = computed(() => {
   const q = recherche.value.trim().toLowerCase()
@@ -103,7 +98,6 @@ function ouvrirPanier() {
 }
 
 function cmdPannel() {
-  erreurMesCmds.value = ''
   mesCommandes.value = true
 }
 
@@ -119,7 +113,7 @@ async function commander() {
   } catch (e) {
     if (e instanceof ApiError && e.status === 401) return handleError(e)
     erreurPanier.value =
-      e instanceof ApiError && e.status === 400
+      e instanceof ApiError && e.status === 409
         ? 'Stock insuffisant pour un des objets, ton panier a été mis à jour.'
         : 'La commande n’a pas pu être passée.'
     await charger()
@@ -144,9 +138,6 @@ onMounted(charger)
 
       <button v-if="!auth.isMarchand" class="btn btn-ghost btn-sm" @click="cmdPannel">
         Mes commandes
-        <span v-if="commandes.length > 0" class="badge badge-primary badge-sm">
-          jgfgugh
-        </span>
       </button>
     </AppHeader>
 
@@ -234,13 +225,6 @@ onMounted(charger)
       @commander="commander"
     />
 
-
-    <MesCommandes
-      :open="mesCommandes"
-      :envoi="mesCommandes"
-      :error="erreurMesCmds"
-      @close="mesCommandes = false"
-    />
-
+    <MesCommandes :open="mesCommandes" @close="mesCommandes = false" />
   </div>
 </template>

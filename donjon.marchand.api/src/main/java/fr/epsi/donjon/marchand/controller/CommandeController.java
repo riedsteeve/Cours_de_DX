@@ -47,6 +47,14 @@ public class CommandeController {
     }
 
     /**
+     * Mes commandes : celles de l'aventurier connecté uniquement
+     */
+    @GetMapping("/mes-commandes")
+    public List<Commande> mesCommandes(Authentication authentication) {
+        return commandeService.trouverParAventurier(authentication.getName());
+    }
+
+    /**
      * US-C3 : Détail d'une commande
      */
     @GetMapping("/{id}")
