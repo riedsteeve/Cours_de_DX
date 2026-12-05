@@ -14,7 +14,10 @@ public class Commande {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
+    private Double total;
 
+    @Column(nullable = false)
+    private String nomAventurier;
     private LocalDateTime dateCreation;
 
     @Enumerated(EnumType.STRING)
@@ -40,6 +43,12 @@ public class Commande {
     public List<LigneCommande>getLignes(){
         return lignes;
     }
+    public String getNomAventurier() {
+        return nomAventurier;
+    }
+    public void setNomAventurier(String nomAventurier) {
+        this.nomAventurier = nomAventurier;
+    }
     public void setId(Long id) {
         this.id = id;
     }
@@ -52,5 +61,13 @@ public class Commande {
     public void setLignes(List<LigneCommande> lignes){
         this.lignes = lignes;
     }
+    public Double getTotal() {
+        return total;
+    }
+
+    public void setTotal(Double total) {
+        this.total = total;
+    }
+
 
 }

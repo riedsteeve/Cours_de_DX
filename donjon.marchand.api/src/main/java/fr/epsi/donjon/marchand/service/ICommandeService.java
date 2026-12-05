@@ -2,15 +2,24 @@ package fr.epsi.donjon.marchand.service;
 
 
 import fr.epsi.donjon.marchand.model.Commande;
+import fr.epsi.donjon.marchand.model.StatutCommande;
 
 import java.util.List;
 
 public interface ICommandeService {
-    Commande creerCommande(Commande commande);
 
-    List<Commande> getAllCommandes();
+    Commande creer(Commande commande);
 
-    Commande getCommande(Long id);
+    List<Commande> trouverToutes();
 
-    void deleteCommande(Long id);
+    List<Commande> trouverParStatut(StatutCommande statut);
+
+    Commande trouverParId(Long id);
+
+    Commande changerStatut(
+            Long id,
+            StatutCommande nouveauStatut);
+
+    Commande annuler(Long id);
+
 }

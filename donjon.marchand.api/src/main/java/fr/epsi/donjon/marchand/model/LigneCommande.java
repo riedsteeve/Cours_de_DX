@@ -17,7 +17,7 @@ public class LigneCommande {
     @Column(nullable = false)
     private Integer quantite;
 
-    private Integer prixUnitaire;
+    private Double prixUnitaire;
 
     // Ignoré en JSON pour éviter la boucle infinie Commande
     @JsonIgnore
@@ -45,11 +45,11 @@ public class LigneCommande {
         this.quantite = quantite;
     }
 
-    public Integer getPrixUnitaire() {
+    public Double getPrixUnitaire() {
         return prixUnitaire;
     }
 
-    public void setPrixUnitaire(Integer prixUnitaire) {
+    public void setPrixUnitaire(Double prixUnitaire) {
         this.prixUnitaire = prixUnitaire;
     }
 
