@@ -27,12 +27,22 @@ public class SecurityConfig {
     public UserDetailsService userDetailsService(
             PasswordEncoder encoder,
             @Value("${marchand.username}") String username,
-            @Value("${marchand.password}") String password) {
+            @Value("${marchand.password}") String password,
+            @Value("${aventurier.username}") String aventurierUsername,
+            @Value("{aventurier.password}") String aventurierPassword
+            )
+
+    {
         UserDetails marchand = User.withUsername(username)
                 .password(encoder.encode(password))
                 .roles("MARCHAND")
                 .build();
-        return new InMemoryUserDetailsManager(marchand);
+
+        UserDetails aventurier = User.withUsername(aventurierUsername)
+                .password(encoder.encode(aventurierPassword))
+                .roles("AVENTURIER")
+                .build();
+        return new InMemoryUserDetailsManager(marchand, aventurier);
     }
 
     @Bean
