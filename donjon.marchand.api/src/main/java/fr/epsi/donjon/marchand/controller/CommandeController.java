@@ -1,6 +1,7 @@
 package fr.epsi.donjon.marchand.controller;
 
 import fr.epsi.donjon.marchand.model.Commande;
+import fr.epsi.donjon.marchand.model.StatutCommande;
 import fr.epsi.donjon.marchand.service.ICommandeService;
 
 import org.springframework.http.HttpStatus;
@@ -11,36 +12,67 @@ import java.util.List;
 @RestController
 @RequestMapping("/api/commandes")
 public class CommandeController {
+
     private final ICommandeService commandeService;
 
     public CommandeController(ICommandeService commandeService) {
         this.commandeService = commandeService;
     }
 
+    /**
+     * US-C1 : Passer une commande
+     */
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
     public Commande creer(@RequestBody Commande commande) {
-        return commandeService.creerCommande(commande);
+        return commandeService.creer(commande);
     }
 
+    /**
+     * US-C2 : Voir toutes les commandes
+     */
     @GetMapping
-    public List<Commande> trouverToutes() {
-        return commandeService.getAllCommandes();
+    public List<Commande> trouverToutes(
+            @RequestParam(required = false)
+            StatutCommande statut) {
+
+        if (statut != null) {
+            return commandeService.trouverParStatut(statut);
+        }
+
+        return commandeService.trouverToutes();
     }
 
+    /**
+     * US-C3 : Détail d'une commande
+     */
     @GetMapping("/{id}")
     public Commande trouverParId(
             @PathVariable Long id) {
 
-        return commandeService.getCommande(id);
+        return commandeService.trouverParId(id);
     }
 
-    @DeleteMapping("/{id}")
-    @ResponseStatus(HttpStatus.NO_CONTENT)
-    public void supprimer(
+    /**
+     * US-C4 : Faire avancer le statut
+     */
+    @PutMapping("/{id}/statut")
+    public Commande changerStatut(
+            @PathVariable Long id,
+            @RequestParam StatutCommande nouveauStatut) {
+
+        return commandeService.changerStatut(
+                id,
+                nouveauStatut);
+    }
+
+    /**
+     * US-C5 : Annuler une commande
+     */
+    @PutMapping("/{id}/annulation")
+    public Commande annuler(
             @PathVariable Long id) {
 
-        commandeService.deleteCommande(id);
+        return commandeService.annuler(id);
     }
-
 }
