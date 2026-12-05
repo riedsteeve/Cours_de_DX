@@ -56,9 +56,7 @@
   }
 }
 
-/* Bloque le défilement de la page derrière une modale ouverte.
-   DaisyUI le fait via « :root:has(.modal[open]) », qui ne s'applique plus
-   depuis que nos modales utilisent des classes BEM (scoped). */
+
 :root:has(dialog[open]) {
   --page-scroll-lock: ;
 }

@@ -1,4 +1,15 @@
 # Documentation pour l'appli Marchand
+### Connexion Aventurier 
+![img.png](img.png)
+
+### Catalogue
+![img_1.png](img_1.png)
+
+### Espace Marchand
+![img_2.png](img_2.png)
+
+### Et son suivi de commande :
+![img_3.png](img_3.png)
 
 # Stack technique
 
