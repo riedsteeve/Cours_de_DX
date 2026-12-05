@@ -23,10 +23,10 @@ export interface CommandeInput {
   lignes: { objet: { id: number }; quantite: number }[]
 }
 
-// Libellé et couleur DaisyUI de chaque statut (page marchand et « Mes commandes »)
-export const STATUTS: Record<StatutCommande, { text: string; cls: string }> = {
-  EN_ATTENTE: { text: 'En attente', cls: 'badge-warning' },
-  VALIDEE: { text: 'Validée', cls: 'badge-info' },
-  LIVREE: { text: 'Livrée', cls: 'badge-success' },
-  ANNULEE: { text: 'Annulée', cls: 'badge-error' },
+// Libellé et modificateur BEM de chaque statut (ex. commandes__statut--en-attente)
+export const STATUTS: Record<StatutCommande, { text: string; modificateur: string }> = {
+  EN_ATTENTE: { text: 'En attente', modificateur: 'en-attente' },
+  VALIDEE: { text: 'Validée', modificateur: 'validee' },
+  LIVREE: { text: 'Livrée', modificateur: 'livree' },
+  ANNULEE: { text: 'Annulée', modificateur: 'annulee' },
 }
