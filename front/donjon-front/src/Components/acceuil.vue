@@ -42,7 +42,7 @@ async function submit() {
 
       <form class="accueil__formulaire" @submit.prevent="submit">
         <fieldset class="accueil__champ">
-          <legend class="accueil__label">Nom du marchand</legend>
+          <legend class="accueil__label">Nom de l'utilisateur</legend>
           <input v-model="username" class="accueil__input" autocomplete="username" required />
         </fieldset>
         <fieldset class="accueil__champ">

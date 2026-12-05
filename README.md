@@ -1,5 +1,24 @@
 # Documentation pour l'appli Marchand
 
+## But du projet
+
+Donjon du Marchand est une application complète :
+
+- une API Spring Boot exposant un CRUD complet sur le catalogue d'objets, et un CRUD simplifié sur les commandes ;
+- un front séparé qui consomme cette API.
+
+### Connexion Aventurier 
+![img.png](img.png)
+
+### Catalogue
+![img_1.png](img_1.png)
+
+### Espace Marchand
+![img_2.png](img_2.png)
+
+### Et son suivi de commande :
+![img_3.png](img_3.png)
+
 # Stack technique
 
 ## Back
@@ -27,7 +46,7 @@ MARCHAND_PASSWORD=... AVENTURIER_PASSWORD=... ./mvnw spring-boot:run
 
 - L'API écoute sur le port **9003**.
 - Swagger UI : http://localhost:9003/swagger-ui.html (bouton « Authorize » pour se connecter).
-- La base H2 est en mémoire. 
+- La base H2 est en mémoire.
 
 ### Tests
 
@@ -87,15 +106,30 @@ Aventurier uniquement :
 
 ### Vue.JS
 
-# But du projet
+- Vue 3, TypeScript, Pinia, Vue Router, Vite, Tailwind CSS 4 et DaisyUI 5
+- Node `^22.18.0` ou `>=24.12.0`
 
-Donjon du Marchand est une application complète.
+### Lancer le front
 
-une API Spring Boot exposant un CRUD complet sur le catalogue d’objets, et un CRUD simplifié sur les
-commandes
+```bash
+cd front/donjon-front
+npm install
+npm run dev
+```
 
-un front séparé qui consomme cette API
+Vite redirige les appels `/api` vers l'API sur `http://localhost:9003` : l'API doit être lancée en même temps.
 
+### Conventions CSS (BEM)
 
+Comme demandé, le front suit la méthodologie **BEM** (Bloc, Élément, Modificateur) :
 
+- **Bloc** = le nom du composant en kebab-case : `objet-card`, `panier-modal`, `catalogue`…
+- **Élément** = une partie du bloc, après `__` : `objet-card__titre`, `objet-card__prix`.
+- **Modificateur** = une variante ou un état, après `--` : `objet-card__stock--epuise`, `commandes__statut--livree`.
 
+Les templates ne contiennent que des classes BEM. Le style est écrit dans le `<style scoped>` de chaque composant, avec `@apply` sur les classes Tailwind et DaisyUI :
+
+```css
+.objet-card__stock { @apply badge badge-sm gap-1; }
+.objet-card__stock--epuise { @apply badge-error; }
+```
