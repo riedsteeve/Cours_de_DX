@@ -2,16 +2,20 @@
 import { computed, onMounted, ref } from 'vue'
 import { useRouter } from 'vue-router'
 import { useAuthStore } from '@/stores/auth'
-import { objetsApi, ApiError } from '@/api/client'
+import { usePanierStore } from '@/stores/panier'
+import { objetsApi, commandesApi, ApiError } from '@/api/client'
 import type { Objet, ObjetInput } from '@/types/objet'
+import AppHeader from '@/Components/AppHeader.vue'
 import ObjetCard from '@/Components/ObjetCard.vue'
 import ObjetForm from '@/Components/ObjetForm.vue'
-import IconTorch from '~icons/game-icons/torch'
+import PanierModal from '@/Components/PanierModal.vue'
 import IconSearch from '~icons/game-icons/magnifying-glass'
-import IconExit from '~icons/game-icons/exit-door'
 import IconOpenChest from '~icons/game-icons/open-chest'
+import IconKnapsack from '~icons/game-icons/knapsack'
+import MesCommandes from '@/Components/MesCommandes.vue'
 
 const auth = useAuthStore()
+const panier = usePanierStore()
 const router = useRouter()
 
 const objets = ref<Objet[]>([])
@@ -22,6 +26,13 @@ const recherche = ref('')
 const formOpen = ref(false)
 const editing = ref<Objet | null>(null)
 const saving = ref(false)
+
+const panierOpen = ref(false)
+const mesCommandes = ref(false)
+const envoi = ref(false)
+const erreurPanier = ref('')
+
+const succes = ref('')
 
 const filtres = computed(() => {
   const q = recherche.value.trim().toLowerCase()
@@ -41,6 +52,7 @@ async function charger() {
   error.value = ''
   try {
     objets.value = await objetsApi.lister()
+    panier.synchroniser(objets.value)
   } catch (e) {
     handleError(e)
   } finally {
@@ -80,9 +92,34 @@ async function supprimer(objet: Objet) {
   }
 }
 
-function deconnexion() {
-  auth.logout()
-  router.push({ name: 'acceuil' })
+function ouvrirPanier() {
+  erreurPanier.value = ''
+  panierOpen.value = true
+}
+
+function cmdPannel() {
+  mesCommandes.value = true
+}
+
+async function commander() {
+  envoi.value = true
+  erreurPanier.value = ''
+  try {
+    const commande = await commandesApi.creer(panier.versCommande())
+    panier.vider()
+    panierOpen.value = false
+    succes.value = `Commande n°${commande.id} passée, le marchand prépare ton sac !`
+    await charger()
+  } catch (e) {
+    if (e instanceof ApiError && e.status === 401) return handleError(e)
+    erreurPanier.value =
+      e instanceof ApiError && e.status === 409
+        ? 'Stock insuffisant pour un des objets, ton panier a été mis à jour.'
+        : 'La commande n’a pas pu être passée.'
+    await charger()
+  } finally {
+    envoi.value = false
+  }
 }
 
 onMounted(charger)
@@ -90,21 +127,19 @@ onMounted(charger)
 
 <template>
   <div class="min-h-screen bg-base-100">
-    <header class="sticky top-0 z-10 border-b border-base-300 bg-base-100/80 backdrop-blur">
-      <div class="mx-auto flex h-16 max-w-6xl items-center justify-between px-6">
-        <span class="flex items-center gap-2 font-medieval text-xl text-primary">
-          <IconTorch class="h-5 w-5" />
-          Donjon Marchand
+    <AppHeader>
+      <button v-if="!auth.isMarchand" class="btn btn-ghost btn-sm" @click="ouvrirPanier">
+        <IconKnapsack class="h-4 w-4" />
+        Panier
+        <span v-if="panier.nombre > 0" class="badge badge-primary badge-sm">
+          {{ panier.nombre }}
         </span>
-        <div class="flex items-center gap-3 text-sm">
-          <span class="hidden text-base-content/60 sm:inline">{{ auth.username }}</span>
-          <button class="btn btn-ghost btn-sm" @click="deconnexion">
-            <IconExit class="h-4 w-4" />
-            Quitter
-          </button>
-        </div>
-      </div>
-    </header>
+      </button>
+
+      <button v-if="!auth.isMarchand" class="btn btn-ghost btn-sm" @click="cmdPannel">
+        Mes commandes
+      </button>
+    </AppHeader>
 
     <main class="mx-auto max-w-6xl px-6 py-12">
       <div class="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
@@ -120,8 +155,15 @@ onMounted(charger)
             <IconSearch class="h-4 w-4 opacity-50" />
             <input v-model="recherche" type="search" placeholder="Rechercher…" />
           </label>
-          <button class="btn btn-primary shrink-0" @click="ouvrir()">Nouvel objet</button>
+          <button v-if="auth.isMarchand" class="btn btn-primary shrink-0" @click="ouvrir()">
+            Nouvel objet
+          </button>
         </div>
+      </div>
+
+      <div v-if="succes" role="status" class="alert alert-success alert-soft mt-8">
+        <span>{{ succes }}</span>
+        <button class="btn btn-sm btn-ghost" @click="succes = ''">Fermer</button>
       </div>
 
       <div v-if="error" role="alert" class="alert alert-error alert-soft mt-8">
@@ -142,7 +184,13 @@ onMounted(charger)
           {{ recherche ? 'Rien ne correspond.' : 'Les étagères sont vides.' }}
         </p>
         <p class="mt-2 text-sm text-base-content/60">
-          {{ recherche ? 'Essaie un autre nom.' : 'Ajoute ton premier objet pour ouvrir boutique.' }}
+          {{
+            recherche
+              ? 'Essaie un autre nom.'
+              : auth.isMarchand
+                ? 'Ajoute ton premier objet pour ouvrir boutique.'
+                : 'Le marchand n’a encore rien mis en vente.'
+          }}
         </p>
       </div>
 
@@ -151,8 +199,12 @@ onMounted(charger)
           v-for="o in filtres"
           :key="o.id"
           :objet="o"
+          :editable="auth.isMarchand"
+          :commandable="!auth.isMarchand"
+          :dans-panier="panier.quantiteDe(o.id)"
           @edit="ouvrir(o)"
           @remove="supprimer(o)"
+          @ajouter="panier.ajouter(o)"
         />
       </div>
     </main>
@@ -164,5 +216,15 @@ onMounted(charger)
       @close="formOpen = false"
       @save="enregistrer"
     />
+
+    <PanierModal
+      :open="panierOpen"
+      :envoi="envoi"
+      :error="erreurPanier"
+      @close="panierOpen = false"
+      @commander="commander"
+    />
+
+    <MesCommandes :open="mesCommandes" @close="mesCommandes = false" />
   </div>
 </template>

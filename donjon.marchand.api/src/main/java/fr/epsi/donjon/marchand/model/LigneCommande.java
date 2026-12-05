@@ -1,6 +1,9 @@
 package fr.epsi.donjon.marchand.model;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Positive;
 
 @Entity
 @Table(name = "ligne_commande")
@@ -9,14 +12,20 @@ public class LigneCommande {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    @Positive
+    @NotNull
+    @Column(nullable = false)
     private Integer quantite;
 
     private Double prixUnitaire;
 
+    // Ignoré en JSON pour éviter la boucle infinie Commande
+    @JsonIgnore
     @ManyToOne
     @JoinColumn(name = "commande_id")
     private Commande commande;
 
+    @NotNull
     @ManyToOne
     @JoinColumn(name = "objet_id")
     private Objet objet;

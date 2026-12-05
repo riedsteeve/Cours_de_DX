@@ -29,7 +29,7 @@ public class Objet {
     @Positive
     @NotNull
     @Column(nullable = false)
-    private Integer prix;
+    private Double prix;
 
     @PositiveOrZero
     @NotNull
@@ -39,7 +39,7 @@ public class Objet {
     public Objet() {
     }
 
-    public Objet(String nom, String description, Integer prix, Integer stock) {
+    public Objet(String nom, String description, Double prix, Integer stock) {
         this.nom = nom;
         this.description = description;
         this.prix = prix;
@@ -74,7 +74,7 @@ public class Objet {
         return prix;
     }
 
-    public void setPrix(Integer prix) {
+    public void setPrix(Double prix) {
         this.prix = prix;
     }
 

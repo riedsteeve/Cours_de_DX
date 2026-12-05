@@ -6,3 +6,6 @@ server:
 marchand:
   username: ${MARCHAND_USERNAME:dragan}
   password: ${MARCHAND_PASSWORD}
+aventurier:
+  username: ${AVENTURIER_USERNAME:aventurier}
+  password: ${AVENTURIER_PASSWORD}

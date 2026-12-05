@@ -2,7 +2,7 @@
 import { ref } from 'vue'
 import { useRouter } from 'vue-router'
 import { useAuthStore } from '@/stores/auth'
-import { objetsApi, ApiError } from '@/api/client'
+import { utilisateurApi, ApiError } from '@/api/client'
 import IconDungeonGate from '~icons/game-icons/dungeon-gate'
 
 const auth = useAuthStore()
@@ -17,8 +17,8 @@ async function submit() {
   error.value = ''
   loading.value = true
   try {
-    await objetsApi.verifier(btoa(`${username.value}:${password.value}`))
-    auth.login(username.value, password.value)
+    const utilisateur = await utilisateurApi.verifier(btoa(`${username.value}:${password.value}`))
+    auth.login(username.value, password.value, utilisateur.roles)
     router.push({ name: 'catalogue' })
   } catch (e) {
     error.value =

@@ -5,6 +5,7 @@ import fr.epsi.donjon.marchand.model.StatutCommande;
 import fr.epsi.donjon.marchand.service.ICommandeService;
 
 import org.springframework.http.HttpStatus;
+import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -24,7 +25,9 @@ public class CommandeController {
      */
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public Commande creer(@RequestBody Commande commande) {
+    public Commande creer(@RequestBody Commande commande, Authentication authentication) {
+        // Le nom vient de l'utilisateur connecté, jamais du JSON envoyé
+        commande.setNomAventurier(authentication.getName());
         return commandeService.creer(commande);
     }
 
@@ -41,6 +44,14 @@ public class CommandeController {
         }
 
         return commandeService.trouverToutes();
+    }
+
+    /**
+     * Mes commandes : celles de l'aventurier connecté uniquement
+     */
+    @GetMapping("/mes-commandes")
+    public List<Commande> mesCommandes(Authentication authentication) {
+        return commandeService.trouverParAventurier(authentication.getName());
     }
 
     /**
