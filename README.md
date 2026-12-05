@@ -1,4 +1,12 @@
 # Documentation pour l'appli Marchand
+
+## But du projet
+
+Donjon du Marchand est une application complète :
+
+- une API Spring Boot exposant un CRUD complet sur le catalogue d'objets, et un CRUD simplifié sur les commandes ;
+- un front séparé qui consomme cette API.
+
 ### Connexion Aventurier 
 ![img.png](img.png)
 
@@ -38,7 +46,7 @@ MARCHAND_PASSWORD=... AVENTURIER_PASSWORD=... ./mvnw spring-boot:run
 
 - L'API écoute sur le port **9003**.
 - Swagger UI : http://localhost:9003/swagger-ui.html (bouton « Authorize » pour se connecter).
-- La base H2 est en mémoire : les données sont perdues à chaque redémarrage.
+- La base H2 est en mémoire.
 
 ### Tests
 
@@ -61,7 +69,7 @@ L'API est alors accessible sur le port 9004 de la machine.
 
 ### Rôles et droits
 
-- **Marchand** : consulte le catalogue, crée, modifie et supprime les objets, voit toutes les commandes, les valide, les livre ou les annule. Il ne peut pas passer de commande.
+- **Marchand** : consulte le catalogue, crée, modifie et supprime les objets, voit toutes les commandes, les valide, les livre ou les annule.
 - **Aventurier** : consulte le catalogue, passe des commandes et voit uniquement les siennes. Il ne peut rien modifier.
 
 ### Routes de l'API
