@@ -70,7 +70,7 @@ public class Objet {
         this.description = description;
     }
 
-    public Integer getPrix() {
+    public Double getPrix() {
         return prix;
     }
 
