@@ -27,7 +27,7 @@ MARCHAND_PASSWORD=... AVENTURIER_PASSWORD=... ./mvnw spring-boot:run
 
 - L'API écoute sur le port **9003**.
 - Swagger UI : http://localhost:9003/swagger-ui.html (bouton « Authorize » pour se connecter).
-- La base H2 est en mémoire : les données sont perdues à chaque redémarrage.
+- La base H2 est en mémoire. 
 
 ### Tests
 
@@ -50,7 +50,7 @@ L'API est alors accessible sur le port 9004 de la machine.
 
 ### Rôles et droits
 
-- **Marchand** : consulte le catalogue, crée, modifie et supprime les objets, voit toutes les commandes, les valide, les livre ou les annule. Il ne peut pas passer de commande.
+- **Marchand** : consulte le catalogue, crée, modifie et supprime les objets, voit toutes les commandes, les valide, les livre ou les annule.
 - **Aventurier** : consulte le catalogue, passe des commandes et voit uniquement les siennes. Il ne peut rien modifier.
 
 ### Routes de l'API
@@ -87,30 +87,15 @@ Aventurier uniquement :
 
 ### Vue.JS
 
-- Vue 3, TypeScript, Pinia, Vue Router, Vite, Tailwind CSS 4 et DaisyUI 5
-- Node `^22.18.0` ou `>=24.12.0`
+# But du projet
 
-### Lancer le front
+Donjon du Marchand est une application complète.
 
-```bash
-cd front/donjon-front
-npm install
-npm run dev
-```
+une API Spring Boot exposant un CRUD complet sur le catalogue d’objets, et un CRUD simplifié sur les
+commandes
 
-Vite redirige les appels `/api` vers l'API sur `http://localhost:9003` : l'API doit être lancée en même temps.
+un front séparé qui consomme cette API
 
-### Conventions CSS (BEM)
 
-Comme demandé, le front suit la méthodologie **BEM** (Bloc, Élément, Modificateur) :
 
-- **Bloc** = le nom du composant en kebab-case : `objet-card`, `panier-modal`, `catalogue`…
-- **Élément** = une partie du bloc, après `__` : `objet-card__titre`, `objet-card__prix`.
-- **Modificateur** = une variante ou un état, après `--` : `objet-card__stock--epuise`, `commandes__statut--livree`.
 
-Les templates ne contiennent que des classes BEM. Le style est écrit dans le `<style scoped>` de chaque composant, avec `@apply` sur les classes Tailwind et DaisyUI :
-
-```css
-.objet-card__stock { @apply badge badge-sm gap-1; }
-.objet-card__stock--epuise { @apply badge-error; }
-```
