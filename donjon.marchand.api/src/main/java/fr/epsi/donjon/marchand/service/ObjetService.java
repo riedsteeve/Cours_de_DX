@@ -1,6 +1,7 @@
 package fr.epsi.donjon.marchand.service;
 
 import fr.epsi.donjon.marchand.model.Objet;
+import fr.epsi.donjon.marchand.repository.LigneCommandeRepository;
 import fr.epsi.donjon.marchand.repository.ObjetRepository;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
@@ -13,9 +14,14 @@ import java.util.List;
 public class ObjetService implements IObjetService {
 
     private final ObjetRepository objetRepository;
+    private final LigneCommandeRepository ligneCommandeRepository;
 
-    public ObjetService(ObjetRepository objetRepository) {
+    public ObjetService(
+            ObjetRepository objetRepository,
+            LigneCommandeRepository ligneCommandeRepository) {
+
         this.objetRepository = objetRepository;
+        this.ligneCommandeRepository = ligneCommandeRepository;
     }
 
     @Transactional
@@ -55,6 +61,13 @@ public class ObjetService implements IObjetService {
     @Override
     public void supprimer(Long id) {
         Objet objet = trouverParId(id);
+
+        if (ligneCommandeRepository.existsByObjetId(id)) {
+            throw new ResponseStatusException(
+                    HttpStatus.CONFLICT,
+                    "Objet " + id + " présent dans une commande, suppression impossible");
+        }
+
         objetRepository.delete(objet);
     }
 }

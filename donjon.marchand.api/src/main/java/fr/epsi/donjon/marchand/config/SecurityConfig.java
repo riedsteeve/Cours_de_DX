@@ -3,6 +3,7 @@ package fr.epsi.donjon.marchand.config;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.http.HttpMethod;
 import org.springframework.security.config.Customizer;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
@@ -29,7 +30,7 @@ public class SecurityConfig {
             @Value("${marchand.username}") String username,
             @Value("${marchand.password}") String password,
             @Value("${aventurier.username}") String aventurierUsername,
-            @Value("{aventurier.password}") String aventurierPassword
+            @Value("${aventurier.password}") String aventurierPassword
             )
 
     {
@@ -47,12 +48,14 @@ public class SecurityConfig {
 
     @Bean
     public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
-        // API REST stateless en Basic Auth : pas de session ni de formulaire, donc pas besoin de CSRF
         http.csrf(csrf -> csrf.disable());
         http.authorizeHttpRequests(auth -> auth
                 .requestMatchers("/swagger-ui/**", "/swagger-ui.html", "/v3/api-docs/**").permitAll()
                 .requestMatchers("/error").permitAll()
                 .requestMatchers("/api/public/**").permitAll()
+                .requestMatchers(HttpMethod.GET, "/api/objets", "/api/objets/**").hasAnyRole("MARCHAND", "AVENTURIER")
+                .requestMatchers(HttpMethod.POST, "/api/commandes").hasRole("AVENTURIER")
+                .requestMatchers(HttpMethod.GET, "/api/utilisateur").hasAnyRole("MARCHAND", "AVENTURIER")
                 .requestMatchers("/api/**").hasRole("MARCHAND")
                 .anyRequest().authenticated()
         );

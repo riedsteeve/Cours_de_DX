@@ -5,9 +5,19 @@ import IconTwoCoins from '~icons/game-icons/two-coins'
 import IconChest from '~icons/game-icons/locked-chest'
 import IconQuill from '~icons/game-icons/quill-ink'
 import IconTrash from '~icons/game-icons/trash-can'
+import IconCart from '~icons/game-icons/shopping-cart'
 
-const props = defineProps<{ objet: Objet }>()
-defineEmits<{ edit: []; remove: [] }>()
+// editable : le marchand peut modifier/supprimer
+// commandable : l'aventurier peut ajouter au panier (dansPanier = quantité déjà prise)
+const props = defineProps<{
+  objet: Objet
+  editable: boolean
+  commandable: boolean
+  dansPanier: number
+}>()
+defineEmits<{ edit: []; remove: []; ajouter: [] }>()
+
+const plusDispo = computed(() => props.dansPanier >= props.objet.stock)
 
 const stock = computed(() => {
   const s = props.objet.stock
@@ -40,7 +50,10 @@ const stock = computed(() => {
           {{ objet.prix.toLocaleString('fr-FR') }}
           <span class="font-sans text-xs tracking-wide text-base-content/40 uppercase">po</span>
         </p>
-        <div class="flex gap-1 opacity-0 transition group-hover:opacity-100 focus-within:opacity-100">
+        <div
+          v-if="editable"
+          class="flex gap-1 opacity-0 transition group-hover:opacity-100 focus-within:opacity-100"
+        >
           <button class="btn btn-ghost btn-sm btn-square" title="Modifier" @click="$emit('edit')">
             <IconQuill class="h-4 w-4" />
           </button>
@@ -52,6 +65,15 @@ const stock = computed(() => {
             <IconTrash class="h-4 w-4" />
           </button>
         </div>
+        <button
+          v-else-if="commandable"
+          class="btn btn-sm btn-outline btn-primary"
+          :disabled="plusDispo"
+          @click="$emit('ajouter')"
+        >
+          <IconCart class="h-4 w-4" />
+          {{ dansPanier > 0 ? `Dans le sac (${dansPanier})` : 'Ajouter' }}
+        </button>
       </div>
     </div>
   </article>

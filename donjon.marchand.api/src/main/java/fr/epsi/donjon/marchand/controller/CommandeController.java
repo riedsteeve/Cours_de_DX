@@ -3,6 +3,7 @@ package fr.epsi.donjon.marchand.controller;
 import fr.epsi.donjon.marchand.model.Commande;
 import fr.epsi.donjon.marchand.service.ICommandeService;
 
+import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 
@@ -19,7 +20,7 @@ public class CommandeController {
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public Commande creer(@RequestBody Commande commande) {
+    public Commande creer(@Valid @RequestBody Commande commande) {
         return commandeService.creerCommande(commande);
     }
 

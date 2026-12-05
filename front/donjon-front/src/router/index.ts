@@ -16,12 +16,20 @@ const router = createRouter({
       component: () => import('../views/CatalogueView.vue'),
       meta: { requiresAuth: true },
     },
+    {
+      path: '/commandes',
+      name: 'commandes',
+      component: () => import('../views/CommandesView.vue'),
+      meta: { requiresAuth: true, requiresMarchand: true },
+    },
   ],
 })
 
 router.beforeEach((to) => {
   const auth = useAuthStore()
   if (to.meta.requiresAuth && !auth.isAuthenticated) return { name: 'acceuil' }
+  // Le registre des commandes est réservé au marchand
+  if (to.meta.requiresMarchand && !auth.isMarchand) return { name: 'catalogue' }
   if (to.name === 'acceuil' && auth.isAuthenticated) return { name: 'catalogue' }
 })
 

@@ -1,6 +1,8 @@
 package fr.epsi.donjon.marchand.model;
 
 import jakarta.persistence.*;
+import jakarta.validation.Valid;
+import jakarta.validation.constraints.NotEmpty;
 
 import java.time.LocalDateTime;
 import java.util.ArrayList;
@@ -15,8 +17,11 @@ public class Commande {
 
     private LocalDateTime dateCreation;
 
+    @Enumerated(EnumType.STRING)
     private StatutCommande statut;
 
+    @Valid
+    @NotEmpty
     @OneToMany(mappedBy = "commande", cascade = CascadeType.ALL)
     private List<LigneCommande> lignes = new ArrayList<>();
 
